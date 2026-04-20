@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Comparison</title>
+    <link href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+    <script src="compare.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit" rel="stylesheet" />
+</head>
+
+<body>
+    <main class="tab-container">
+        <div class="tab infscroll-tab">
+            <div class="view hero-view">
+                <div class="title-type">
+                    <h1>Considering a <strong class="primary-color">different way of getting around?</strong></h1>
+                    <p>Let's explore your options, how much you could save, and other potential benefits of changing
+                        your transportation choices.</p>
+                </div>
+                <div class="scroll-hint"><span class="material-icons">arrow_downward</span> Scroll down to get started
+                </div>
+            </div>
+            <div class="view">
+                <div class="title-type">
+                    <h1>What do you <strong class="primary-color">currently</strong> use to get around?</h1>
+                    <p>Select which vehicles you typically use.</p>
+                    <div class="plan-vehicle-grid" id="setup-plan-selector">
+                    </div>
+                </div>
+                <div class="scroll-hint"><span class="material-icons">arrow_downward</span> When you're done, scroll
+                    down</div>
+            </div>
+            <div class="view">
+                <div class="title-type">
+                    <h1>How <strong class="primary-color">far</strong> do you typically drive?</h1>
+                    <p>[Number entry field and adjustable pie chart if user drives multiple vehicles]</p>
+                </div>
+                <div class="scroll-hint"><span class="material-icons">arrow_downward</span> When you're done, scroll
+                    down</div>
+            </div>
+            <div class="view">
+                <div class="title-type">
+                    <h1>Let's take a look at your <strong class="primary-color">current transportation habits.</strong>
+                    </h1>
+                    <div class="metric-card-grid">
+                        <div class="mdc-card metric-card">
+                            <div class="metric-card__title">Estimated Yearly Fuel Costs
+                            </div>
+                            <div class="metric-card__metric">$####</div>
+                            <div class="metric-card__text">That's <strong class="primary-color">$###</strong> over the
+                                national average.</div>
+                        </div>
+                        <div class="mdc-card metric-card">
+                            <div class="metric-card__title">Estimated Yearly CO2e Emissions</div>
+                            <div class="metric-card__metric">#### lb.</div>
+                            <div class="metric-card__text">You would need <strong class="primary-color">###</strong>
+                                trees to offset your climate impact.</div>
+                        </div>
+                        <div class="mdc-card metric-card">
+                            <div class="metric-card__title">Estimated Yearly Societal Cost</div>
+                            <div class="metric-card__metric">$###</div>
+                            <div class="metric-card__text">The cost of the roadway damage, health risks, and pollution
+                                caused by your vehicle use. Payed for by taxpayers, even those who don't own a vehicle.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2>Ready to look at other options?</h2>
+                <div class="mdc-touch-target-wrapper">
+                    <button class="mdc-button mdc-button--raised mdc-button--touch">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="mdc-button__touch"></span>
+                        <i class="material-icons mdc-button__icon" aria-hidden="true">check</i>
+                        <span class="mdc-button__label">Finish Setup</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <aside class="mdc-snackbar">
+        <div class="mdc-snackbar__surface" role="status" aria-relevant="additions">
+            <div class="mdc-snackbar__label" aria-atomic="false"></div>
+        </div>
+    </aside>
+</body>
+<template id="vehicle-selection-card">
+    <div class="mdc-card vehicle-card vehicle-card--inactive">
+        <div
+            class="vehicle-card__content vehicle-card__inactive-content mdc-ripple-surface mdc-ripple-surface--primary">
+            <div class="add-card__icon material-icons">add</div>
+            Add a vehicle
+        </div>
+        <div hidden class="vehicle-card__content vehicle-card__active-content"
+            style="flex-direction: column; gap: 15px;">
+            <div class="mdc-chip-set mdc-chip-set--choice" role="grid">
+                <div class="mdc-chip" role="row" id="car-chip">
+                    <div class="mdc-chip__ripple"></div>
+                    <span class="mdc-chip__graphic">
+                        <span class="mdc-chip__checkmark">
+                            <svg class="mdc-chip__checkmark-svg" viewBox="-2 -3 30 30">
+                                <path class="mdc-chip__checkmark-path" fill="none" stroke="black"
+                                    d="M1.73,12.91 8.1,19.28 22.79,4.59" />
+                            </svg>
+                        </span>
+                    </span>
+                    <span role="gridcell">
+                        <span role="checkbox" tabindex="0" aria-checked="false" class="mdc-chip__primary-action">
+                            <span class="mdc-chip__text">Car</span>
+                        </span>
+                    </span>
+                </div>
+                <div class="mdc-chip" role="row" id="ebike-chip">
+                    <div class="mdc-chip__ripple"></div>
+                    <span class="mdc-chip__graphic">
+                        <span class="mdc-chip__checkmark">
+                            <svg class="mdc-chip__checkmark-svg" viewBox="-2 -3 30 30">
+                                <path class="mdc-chip__checkmark-path" fill="none" stroke="black"
+                                    d="M1.73,12.91 8.1,19.28 22.79,4.59" />
+                            </svg>
+                        </span>
+                    </span>
+                    <span role="gridcell">
+                        <span role="checkbox" tabindex="-1" aria-checked="false" class="mdc-chip__primary-action">
+                            <span class="mdc-chip__text">Electric Bike</span>
+                        </span>
+                    </span>
+                </div>
+                <div class="mdc-chip" role="row" id="bike-chip">
+                    <div class="mdc-chip__ripple"></div>
+                    <span class="mdc-chip__graphic">
+                        <span class="mdc-chip__checkmark">
+                            <svg class="mdc-chip__checkmark-svg" viewBox="-2 -3 30 30">
+                                <path class="mdc-chip__checkmark-path" fill="none" stroke="black"
+                                    d="M1.73,12.91 8.1,19.28 22.79,4.59" />
+                            </svg>
+                        </span>
+                    </span>
+                    <span role="gridcell">
+                        <span role="checkbox" tabindex="-1" aria-checked="false" class="mdc-chip__primary-action">
+                            <span class="mdc-chip__text">Bicycle</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+            <div class="vehicle-selection-details" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Selects will be injected here -->
+            </div>
+            <div class="vehicle-selection-actions" style="display: none; justify-content: flex-end;">
+                <button class="mdc-button mdc-button--raised confirm-button">
+                    <span class="mdc-button__ripple"></span>
+                    <span class="mdc-button__label">Add to Garage</span>
+                </button>
+            </div>
+        </div>
+        <div hidden class="vehicle-card__content vehicle-card__confirmed-content">
+            <div class="make-graphic"></div>
+            <div class="vehicle-information"></div>
+        </div>
+    </div>
+</template>
+<script>
+    var setupGroup = new SelectorGroup(document.getElementById("setup-plan-selector"));
+</script>
+</html>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transport Comparison</title>
-    <link href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css" rel="stylesheet">
+    <link href="components/material.css" rel="stylesheet">
     <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
     <script src="compare.js"></script>
     <link rel="stylesheet" href="index.css">
@@ -15,7 +15,7 @@
 
 <body>
     <main class="tab-container">
-        <div class="tab infscroll-tab">
+        <div class="tab infscroll-tab" id="setup-tab">
             <div class="view hero-view">
                 <div class="title-type">
                     <h1>Considering a <strong class="primary-color">different way of getting around?</strong></h1>
@@ -23,6 +23,27 @@
                         your transportation choices.</p>
                 </div>
                 <div class="scroll-hint"><span class="material-icons">arrow_downward</span> Scroll down to get started
+                </div>
+            </div>
+            <div class="view" id="state-view">
+                <div class="title-type">
+                    <h1>Where do you <strong class="primary-color">live?</strong></h1>
+                    <p>For electric vehicles, we'll use your state's energy mix to calculate your upstream emissions.</p>
+                    <p class="primary-color" style="display:flex; gap:10px; align-items: center;"><i class="material-icons">lightbulb_2</i>The electric grid is always evolving, so unlike gas cars, electric vehicles can become even more sustainable over time!</p>
+                </div>
+                <div style="display: flex; flex-direction: row; gap: 40px; align-items: center; margin-top: 20px;">
+                    <div id="state-select-container" style="width: 300px;">
+                        <!-- State MDC Select will be injected here -->
+                    </div>
+                    <div id="energy-mix-container" style="flex: 1; display: none;">
+                        <div class="energy-mix-chart-wrapper" style="display: flex; gap: 20px; align-items: center;">
+                            <div id="energy-mix-donut" style="width: 200px; height: 200px;"></div>
+                            <div id="energy-mix-legend" style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-hint" id="state-scroll-hint" style="visibility: hidden;">
+                    <span class="material-icons">arrow_downward</span> When you're done, scroll down
                 </div>
             </div>
             <div class="view">
@@ -35,15 +56,18 @@
                 <div class="scroll-hint"><span class="material-icons">arrow_downward</span> When you're done, scroll
                     down</div>
             </div>
-            <div class="view">
+            <div class="view" id="distance-view">
                 <div class="title-type">
-                    <h1>How <strong class="primary-color">far</strong> do you typically drive?</h1>
-                    <p>[Number entry field and adjustable pie chart if user drives multiple vehicles]</p>
+                    <h1>How <strong class="primary-color">far</strong> do you typically drive every day?</h1>
+                    <p>Enter your typical mileage and adjust how much you use each vehicle.</p>
+                    <div id="distance-input-container">
+                        <!-- DistanceInput will be injected here -->
+                    </div>
                 </div>
                 <div class="scroll-hint"><span class="material-icons">arrow_downward</span> When you're done, scroll
                     down</div>
             </div>
-            <div class="view">
+            <div class="view" id="setup-confirmation-view">
                 <div class="title-type">
                     <h1>Let's take a look at your <strong class="primary-color">current transportation habits.</strong>
                     </h1>
@@ -62,22 +86,104 @@
                                 trees to offset your climate impact.</div>
                         </div>
                         <div class="mdc-card metric-card">
-                            <div class="metric-card__title">Estimated Yearly Societal Cost</div>
+                            <div class="metric-card__title">Estimated Yearly Net Societal Cost</div>
                             <div class="metric-card__metric">$###</div>
-                            <div class="metric-card__text">The cost of the roadway damage, health risks, and pollution
-                                caused by your vehicle use. Payed for by taxpayers, even those who don't own a vehicle.
+                            <div class="metric-card__text">
+                                <small>The cost of infrastructure, safety risks, and pollution
+                                    caused by your vehicle use, minus any societal health benefits for bikes. These
+                                    costs are payed for by taxpayers, even those who don't own a vehicle.</small>
                             </div>
                         </div>
                     </div>
                 </div>
                 <h2>Ready to look at other options?</h2>
                 <div class="mdc-touch-target-wrapper">
-                    <button class="mdc-button mdc-button--raised mdc-button--touch">
+                    <button class="mdc-button mdc-button--raised mdc-button--touch" onclick="setupFlow.complete()">
                         <span class="mdc-button__ripple"></span>
                         <span class="mdc-button__touch"></span>
                         <i class="material-icons mdc-button__icon" aria-hidden="true">check</i>
                         <span class="mdc-button__label">Finish Setup</span>
                     </button>
+                </div>
+            </div>
+        </div>
+        <div class="tab" id="comparison-tab" hidden>
+            <span class="title-type">
+                <h1>Compare</h1>
+            </span>
+            <div class="comparison-chart">
+                <div class="mdc-card garage-card">
+                    <h2 class="garage-card__title">Current Garage</h2>
+                </div>
+                <div class="mdc-card garage-hint-card" onclick="planFlow.start()">
+                    <div class="mdc-ripple-surface garage-hint-surface mdc-ripple-surface--primary" id="hint-ripple">
+                        <div class="add-card__icon material-icons">add</div>
+                        Make a plan
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab infscroll-tab" id="plan-tab" hidden>
+            <div class="view">
+                <div class="title-type">
+                    <h1>Change your Garage</h1>
+                    <p>Test out changes to your garage to see their impact.</p>
+                </div>
+                <div class="plan-vehicle-grid" id="plan-vehicle-selector">
+                </div>
+            </div>
+            <div class="view">
+                <div class="title-type">
+                    <h1>Adjust Mileage</h1>
+                    <p>Change how much you drive each vehicle.</p>
+                </div>
+                <div id="plan-distance-container" style="margin-top: 2rem;">
+                </div>
+            </div>
+            <div class="view" id="add-confirmation-view">
+                <div class="title-type">
+                    <h1>Let's see how this <strong class="primary-color">stacks up.</strong>
+                    </h1>
+                    <div class="metric-card-grid">
+                        <div class="mdc-card metric-card">
+                            <div class="metric-card__title">Estimated Yearly Fuel Costs
+                            </div>
+                            <div class="metric-card__metric">$####</div>
+                            <div class="metric-card__text">That's <strong class="primary-color">$###</strong> over the
+                                national average.</div>
+                        </div>
+                        <div class="mdc-card metric-card">
+                            <div class="metric-card__title">Estimated Yearly CO2e Emissions</div>
+                            <div class="metric-card__metric">#### lb.</div>
+                            <div class="metric-card__text">You would need <strong class="primary-color">###</strong>
+                                trees to offset your climate impact.</div>
+                        </div>
+                        <div class="mdc-card metric-card">
+                            <div class="metric-card__title">Estimated Yearly Net Societal Cost</div>
+                            <div class="metric-card__metric">$###</div>
+                            <div class="metric-card__text">
+                                <small>The cost of infrastructure, safety risks, and pollution
+                                    caused by your vehicle use, minus any societal health benefits for bikes. These
+                                    costs are payed for by taxpayers, even those who don't own a vehicle.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mdc-touch-target-wrapper">
+                    <div
+                        style="display: flex; justify-content: flex-end; margin-top: 2rem; gap: 1rem; padding-bottom: 4rem;">
+                        <button class="mdc-button mdc-button--outlined"
+                            onclick="switchTabs('plan-tab', 'comparison-tab')">
+                            <span class="mdc-button__ripple"></span>
+                            <span class="mdc-button__label">Cancel</span>
+                        </button>
+                        <button class="mdc-button mdc-button--raised" id="save-plan-button">
+                            <span class="mdc-button__ripple"></span>
+                            <span class="mdc-button__touch"></span>
+                            <i class="material-icons mdc-button__icon" aria-hidden="true">save</i>
+                            <span class="mdc-button__label">Save Plan</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -164,6 +270,8 @@
     </div>
 </template>
 <script>
-    var setupGroup = new SelectorGroup(document.getElementById("setup-plan-selector"));
+    var setupFlow = new SetupFlow(document.getElementById("setup-tab"));
+    var planFlow = new PlanFlow(document.getElementById("plan-tab"));
 </script>
+
 </html>

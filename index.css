@@ -52,8 +52,7 @@ h6 {
     width: 100%;
     width: min(100%, 576px);
     height: 100%;
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory;
+    overflow: visible;
 }
 
 .tab {
@@ -136,6 +135,7 @@ h6 {
 .infscroll-tab {
     scroll-snap-type: y mandatory;
     scroll-snap-align: center;
+    overflow: scroll;
 }
 
 .infscroll-tab .view {
@@ -178,7 +178,7 @@ h6 {
 
 .vehicle-card--inactive:hover{
     background-color: rgba(255, 255, 255, 0.5);
-    transform:scale(1.02);;
+    transform:scale(1.02);
     box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),0px 1px 1px 0px rgba(0, 0, 0, 0.14),0px 1px 3px 0px rgba(0,0,0,.12);
 }
 
@@ -248,6 +248,7 @@ h6 {
 .vehicle-card__confirmed-content {
     display:grid;
     grid-template-columns: 30% 1fr;
+    height:100%;
 }
 
 .make-graphic{
@@ -306,6 +307,286 @@ h6 {
     animation-duration: 0.2s;
 }
 
+.distance-input-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 20px;
+    position:relative;
+}
+
+.donut-container {
+    position: relative;
+    width: 300px;
+    height: 225px;
+}
+
+.donut-svg {
+    width: 300px;
+    height: 300px;
+}
+
+.center-input {
+    position:absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -10%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.miles-input {
+    border: none;
+    background: none;
+    font-family: var(--display-font);
+    font-size: 3em;
+    font-weight: bold;
+    color: var(--mdc-theme-primary);
+    width: 150px;
+    text-align: center;
+    outline: none;
+    border-bottom: var(--mdc-theme-primary) 2px;
+    transition: 0.2s;
+    border-radius: 10px;
+}
+
+.miles-input:hover{
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.miles-input:focus{
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),0px 1px 1px 0px rgba(0, 0, 0, 0.14),0px 1px 3px 0px rgba(0,0,0,.12);
+}
+
+.miles-label {
+    font-size: 1.2em;
+    color: #666;
+}
+
+.vehicle-legend {
+    display: flex;
+    flex: 1;
+    max-width: 40em;
+    gap: 15px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+.legend-item__info {
+    flex: 1;
+}
+
+.legend-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+    padding: 2px 5px;
+}
+
+.legend-miles-input {
+    border: none;
+    background: none;
+    text-align: right;
+    font-weight: bold;
+    color: var(--mdc-theme-primary);
+    font-family: var(--display-font);
+    font-size: 2em;
+    width: 4em;
+    outline: none;
+}
+
+.legend-unit {
+    font-size: 0.8em;
+    color: #666;
+    margin-left: 2px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-percent {
+    font-weight: bold;
+    color: var(--mdc-theme-primary);
+}
+
+.donut-handle{
+    transition: stroke 0.2s transform 0.2;
+    filter:opacity(0);
+    transition: filter 0.2s;
+}
+
+.donut-handle:hover {
+    stroke: var(--mdc-theme-primary);
+    filter: opacity(0.5);
+}
+
+.donut-handle:active {
+    filter: opacity(1);
+}
+
+.legend-miles-input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.legend-miles-input[type=number], .miles-input[type=number] {
+  -moz-appearance: textfield;
+}
+
 @keyframes slide-in {
     from{transform:translateY(20px); filter:opacity(0)}
+}
+
+#comparison-tab{
+    display:flex;
+    flex-direction: column;
+}
+
+.comparison-chart {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:10px;
+    grid-auto-rows: auto;
+    padding-bottom: 40px;
+}
+
+.garage-card {
+    display: grid;
+    padding:15px;
+    grid-template-rows: subgrid;
+    grid-row: span 7;
+}
+
+.garage-card__title {
+    margin:0;
+}
+
+.garage-card__vehicles {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 0.5em;
+}
+
+.garage-card__metric {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.8em;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.garage-card__metric .value {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--mdc-theme-primary);
+}
+
+.comparison-badge {
+    font-size: 0.7em;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.comparison-badge.better {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.comparison-badge.worse {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.garage-hint-card {
+    background:none;
+    border: 3px dashed var(--mdc-theme-primary);
+    box-shadow: none;
+    transition: 0.2s;
+    padding:0;
+    height:100%;
+    grid-row: span 7;
+}
+
+.garage-hint-surface {
+    user-select: none;
+    display:flex;
+    gap:10px;
+    width: 100%;
+    height: 100%;
+    min-height: 6em;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    color:var(--mdc-theme-primary);
+}
+
+.garage-hint-card:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+    transform:scale(1.02);
+    box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),0px 1px 1px 0px rgba(0, 0, 0, 0.14),0px 1px 3px 0px rgba(0,0,0,.12);
+}
+
+.garage-card__section {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding:10px;
+    border-radius: 10px;
+}
+
+.garage-card__section-title {
+    margin:0;
+}
+
+.garage-card__vehicle {
+    background-color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.vehicle-selection-actions {
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.garage-card__header{
+    display:flex;
+    align-items: center;
+}
+
+.garage-card__header h2{
+    flex:1;
+}
+
+.garage-card__header button{
+    filter:opacity(0);
+    transform: scale(0.9);
+    transition: 0.2s;
+}
+
+.garage-card:hover .garage-card__header button{
+    transform: scale(1);
+    filter:opacity(1);
 }

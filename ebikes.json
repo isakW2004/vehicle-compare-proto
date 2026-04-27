@@ -1,0 +1,159 @@
+[
+    {
+        "brand": "Specialized",
+        "models": [
+            {
+                "range": 35,
+                "data-sources": [
+                    {
+                        "for": "Range Data",
+                        "url": "https://www.bicycling.com/bikes-gear/a43237485/specialized-globe-haul-st-review/"
+                    },
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://www.specialized.com/us/en/haul-st/p/200057?color=323191-200057"
+                    }
+                ],
+                "price": 2700,
+                "batteryCapacity": 0.772,
+                "model": "Haul ST",
+                "make": "Specialized Globe",
+                "options": "9spd",
+                "type": "bike"
+            },
+            {
+                "range": 49,
+                "data-sources": [
+                    {
+                        "for": "Range Data",
+                        "url": "https://www.specialized.com/us/en/turbo-calculator/app"
+                    }
+                ],
+                "price": 4000,
+                "batteryCapacity": 0.71,
+                "minYear": 2022,
+                "maxYear": 2023,
+                "model": "Turbo Vado 5.0 IGH",
+                "make": "Specialized",
+                "options": "5.0 IGH (Auto CVT)",
+                "type": "bike"
+            }
+        ]
+    },
+    {
+        "text": "Unagi",
+        "models": [
+            {
+                "range": 19,
+                "data-sources": [
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://unagiscooters.com/pages/compare-scooters/"
+                    }
+                ],
+                "price": 1190,
+                "batteryCapacity": 0.36,
+                "minYear": 2022,
+                "maxYear": 2023,
+                "model": "Model One Voyager",
+                "make": "Unagi",
+                "options": "Voyager Dual Motor",
+                "type": "scooter"
+            },
+            {
+                "range": 10,
+                "data-sources": [
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://unagiscooters.com/pages/compare-scooters/"
+                    }
+                ],
+                "price": 990,
+                "batteryCapacity": 0.259,
+                "minYear": 2018,
+                "maxYear": 2023,
+                "model": "Model One Classic",
+                "make": "Unagi",
+                "text": "Classic Dual Motor",
+                "type": "scooter"
+            }
+        ]
+    },
+    {
+        "text": "Aventon",
+        "models": [
+            {
+                "range": 25,
+                "data-sources": [
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://www.aventon.com/products/soltera-ebike"
+                    }
+                ],
+                "price": 1199,
+                "batteryCapacity": 0.345,
+                "minYear": 2022,
+                "maxYear": 2023,
+                "model": "Soltera",
+                "make": "Aventon",
+                "options": "7spd",
+                "type": "bike"
+            },
+            {
+                "range": 36,
+                "data-sources": [
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://www.aventon.com/products/abound-ebike"
+                    }
+                ],
+                "price": 2199,
+                "batteryCapacity": 0.720,
+                "minYear": 2023,
+                "maxYear": 2023,
+                "model": "Abound",
+                "make": "Aventon",
+                "options": "7spd",
+                "type": "bike"
+            },
+            {
+                "range": 36,
+                "data-sources": [
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://www.aventon.com/products/aventon-level-commuter-ebike"
+                    },
+                    {
+                        "for": "Range Data",
+                        "url": "https://electrek.co/2022/09/14/aventon-level-2-review-commuter-electric-bike/"
+                    }
+                ],
+                "price": 1799,
+                "batteryCapacity": 0.672,
+                "minYear": 2022,
+                "maxYear": 2023,
+                "model": "Level.2",
+                "make": "Aventon",
+                "options": "8spd",
+                "type": "bike"
+            },
+            {
+                "range": 36,
+                "data-sources": [
+                    {
+                        "for": "Pricing, Range Data, Battery Capacity",
+                        "url": "https://www.aventon.com/products/pace500-3-ebike"
+                    }
+                ],
+                "price": 1699,
+                "batteryCapacity": 0.614,
+                "minYear": 2023,
+                "maxYear": 2023,
+                "model": "Pace 500.3",
+                "make": "Aventon",
+                "options": "8spd",
+                "type": "bike"
+            }
+        ]
+    }
+]

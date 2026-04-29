@@ -1,6 +1,6 @@
 const EPA_API = "https://fueleconomy.gov/ws/rest/";
 
-var userState = "MN";
+var userState = localStorage.getItem("userState");
 
 const EMISSIONS_PER_GAL_GASOLINE = 20.86;
 const EMISSIONS_PER_GAL_DIESEL = 22.46;
@@ -9,7 +9,7 @@ var garages = [];
 
 const ENERGY_SOURCES = [
   { name: "Coal", lbsPerKwh: 2.21 },
-  { name: "Natural Gas", lbsPerKwh: 1.07 },
+  { name: "Methane Gas", lbsPerKwh: 1.07 },
   { name: "Petroleum", lbsPerKwh: 1.85 },
   { name: "Nuclear", lbsPerKwh: 0.03 },
   { name: "Hydroelectric", lbsPerKwh: 0.05 },
@@ -20,57 +20,57 @@ const ENERGY_SOURCES = [
 ]
 
 const ENERGY_MIXES = {
-  AL: [17.04, 39.40, 0.02, 40.70, 2.46, 0.03, 0.00, 0.35, 0.00],
-  AK: [21.84, 55.61, 10.72, 0.00, 10.92, 0.00, 0.00, 0.10, 0.81],
-  AZ: [14.25, 44.35, 0.04, 35.45, 2.18, 0.38, 0.00, 2.71, 0.63],
-  AR: [32.48, 36.17, 0.09, 28.71, 2.02, 0.06, 0.00, 0.48, 0.00],
-  CA: [0.00, 53.28, 0.02, 15.06, 8.98, 4.39, 3.12, 11.26, 3.89],
-  CO: [47.80, 33.85, 0.69, 0.00, 1.28, 0.47, 0.00, 2.91, 13.00],
-  CT: [0.00, 52.42, 0.42, 43.35, 0.49, 2.88, 0.00, 0.42, 0.02],
-  DE: [1.01, 94.59, 0.68, 0.00, 0.00, 2.03, 0.00, 1.69, 0.00],
-  DC: [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 100.00, 0.00],
-  FL: [6.45, 72.99, 0.67, 15.88, 0.04, 1.55, 0.00, 2.43, 0.00],
-  GA: [16.22, 41.26, 0.05, 36.62, 0.92, 2.51, 0.00, 2.42, 0.00],
-  HI: [0.00, 0.00, 91.40, 0.00, 0.13, 2.02, 0.88, 2.78, 2.78],
-  ID: [0.00, 53.42, 0.06, 0.00, 32.37, 1.58, 0.34, 3.28, 8.94],
-  IL: [17.53, 13.13, 0.03, 63.98, 0.02, 0.24, 0.00, 0.41, 4.67],
-  IN: [59.37, 35.29, 0.15, 0.00, 0.20, 0.32, 0.00, 0.81, 3.86],
-  IA: [42.41, 18.87, 0.23, 0.00, 0.83, 0.39, 0.00, 0.47, 36.79],
-  KS: [42.72, 9.71, 0.21, 25.27, 0.01, 0.19, 0.00, 0.07, 21.82],
-  KY: [77.88, 19.47, 0.12, 0.00, 2.26, 0.18, 0.00, 0.08, 0.00],
-  LA: [9.23, 66.19, 1.98, 21.77, 0.41, 0.24, 0.00, 0.17, 0.00],
-  ME: [1.91, 39.71, 1.32, 0.00, 18.68, 23.97, 0.00, 2.65, 11.76],
-  MD: [6.99, 37.05, 0.35, 50.19, 2.02, 1.89, 0.00, 0.99, 0.51],
-  MA: [0.00, 84.32, 0.83, 0.00, 3.03, 6.21, 0.00, 5.15, 0.45],
-  MI: [23.03, 41.64, 1.56, 28.14, 0.45, 2.04, 0.00, 0.41, 2.72],
-  MN: [30.52, 25.06, 0.21, 28.81, 0.55, 1.85, 0.00, 1.64, 11.35],
-  MS: [8.05, 70.64, 0.02, 20.90, 0.00, 0.02, 0.00, 0.37, 0.00],
-  MO: [66.71, 13.72, 0.30, 15.02, 0.42, 0.11, 0.00, 0.09, 3.62],
-  MT: [66.06, 5.63, 4.12, 0.00, 15.64, 0.05, 0.00, 0.42, 8.08],
-  NE: [57.93, 4.73, 0.19, 22.82, 1.23, 0.28, 0.00, 0.09, 12.73],
-  NV: [9.42, 70.39, 0.04, 0.00, 1.70, 0.26, 5.37, 12.44, 0.38],
-  NH: [1.19, 20.94, 0.40, 65.66, 3.56, 7.31, 0.00, 0.03, 0.92],
-  NJ: [0.00, 45.48, 0.05, 52.70, 0.01, 0.89, 0.00, 0.85, 0.02],
-  NM: [28.64, 47.57, 0.35, 0.00, 0.16, 0.04, 0.04, 3.45, 19.75],
-  NY: [0.00, 53.45, 0.41, 31.58, 10.62, 1.31, 0.00, 0.83, 1.80],
-  NC: [13.84, 38.63, 0.09, 41.38, 1.35, 0.92, 0.00, 3.62, 0.17],
-  ND: [74.57, 8.79, 0.17, 0.00, 2.09, 0.00, 0.00, 0.00, 14.37],
-  OH: [28.95, 52.73, 1.25, 15.45, 0.16, 0.19, 0.00, 0.43, 0.85],
-  OK: [10.78, 65.69, 0.04, 0.00, 0.91, 0.04, 0.00, 0.05, 22.50],
-  OR: [0.00, 56.68, 0.00, 0.00, 29.27, 1.79, 0.20, 2.12, 9.94],
-  PA: [7.75, 50.13, 0.04, 40.13, 0.48, 0.84, 0.00, 0.06, 0.57],
-  RI: [0.00, 93.97, 0.26, 0.00, 0.06, 3.11, 0.00, 1.81, 0.78],
-  SC: [16.69, 19.68, 0.10, 60.51, 0.78, 1.26, 0.00, 0.98, 0.00],
-  SD: [21.40, 22.47, 0.36, 0.00, 17.48, 0.00, 0.00, 0.24, 38.05],
-  TN: [24.53, 14.77, 0.20, 56.08, 3.88, 0.07, 0.00, 0.47, 0.01],
-  TX: [21.10, 54.09, 0.07, 11.20, 0.07, 0.17, 0.00, 2.53, 10.77],
-  UT: [59.81, 32.64, 0.11, 0.00, 0.89, 0.36, 0.57, 4.79, 0.82],
-  VT: [0.00, 0.38, 0.38, 0.00, 40.46, 44.27, 0.00, 5.34, 9.16],
-  VA: [2.01, 49.86, 0.17, 41.20, 0.62, 3.65, 0.00, 2.46, 0.03],
-  WA: [9.13, 27.97, 0.04, 16.75, 39.81, 1.18, 0.00, 0.23, 4.90],
-  WV: [91.01, 6.54, 0.33, 0.00, 0.72, 0.01, 0.00, 0.00, 1.39],
-  WI: [39.69, 35.44, 0.32, 18.85, 1.15, 2.66, 0.00, 0.80, 1.08],
-  WY: [87.57, 3.84, 0.10, 0.00, 0.79, 0.00, 0.00, 0.15, 7.55]
+  Alabama: [17.04, 39.40, 0.02, 40.70, 2.46, 0.03, 0.00, 0.35, 0.00],
+  Alaska: [21.84, 55.61, 10.72, 0.00, 10.92, 0.00, 0.00, 0.10, 0.81],
+  Arizona: [14.25, 44.35, 0.04, 35.45, 2.18, 0.38, 0.00, 2.71, 0.63],
+  Arkansas: [32.48, 36.17, 0.09, 28.71, 2.02, 0.06, 0.00, 0.48, 0.00],
+  California: [0.00, 53.28, 0.02, 15.06, 8.98, 4.39, 3.12, 11.26, 3.89],
+  Colorado: [47.80, 33.85, 0.69, 0.00, 1.28, 0.47, 0.00, 2.91, 13.00],
+  Connecticut: [0.00, 52.42, 0.42, 43.35, 0.49, 2.88, 0.00, 0.42, 0.02],
+  Delaware: [1.01, 94.59, 0.68, 0.00, 0.00, 2.03, 0.00, 1.69, 0.00],
+  "District of Columbia": [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 100.00, 0.00],
+  Florida: [6.45, 72.99, 0.67, 15.88, 0.04, 1.55, 0.00, 2.43, 0.00],
+  Georgia: [16.22, 41.26, 0.05, 36.62, 0.92, 2.51, 0.00, 2.42, 0.00],
+  Hawaii: [0.00, 0.00, 91.40, 0.00, 0.13, 2.02, 0.88, 2.78, 2.78],
+  Idaho: [0.00, 53.42, 0.06, 0.00, 32.37, 1.58, 0.34, 3.28, 8.94],
+  Illinois: [17.53, 13.13, 0.03, 63.98, 0.02, 0.24, 0.00, 0.41, 4.67],
+  Indiana: [59.37, 35.29, 0.15, 0.00, 0.20, 0.32, 0.00, 0.81, 3.86],
+  Iowa: [42.41, 18.87, 0.23, 0.00, 0.83, 0.39, 0.00, 0.47, 36.79],
+  Kansas: [42.72, 9.71, 0.21, 25.27, 0.01, 0.19, 0.00, 0.07, 21.82],
+  Kentucky: [77.88, 19.47, 0.12, 0.00, 2.26, 0.18, 0.00, 0.08, 0.00],
+  Louisiana: [9.23, 66.19, 1.98, 21.77, 0.41, 0.24, 0.00, 0.17, 0.00],
+  Maine: [1.91, 39.71, 1.32, 0.00, 18.68, 23.97, 0.00, 2.65, 11.76],
+  Maryland: [6.99, 37.05, 0.35, 50.19, 2.02, 1.89, 0.00, 0.99, 0.51],
+  Massachusetts: [0.00, 84.32, 0.83, 0.00, 3.03, 6.21, 0.00, 5.15, 0.45],
+  Michigan: [23.03, 41.64, 1.56, 28.14, 0.45, 2.04, 0.00, 0.41, 2.72],
+  Minnesota: [30.52, 25.06, 0.21, 28.81, 0.55, 1.85, 0.00, 1.64, 11.35],
+  Mississippi: [8.05, 70.64, 0.02, 20.90, 0.00, 0.02, 0.00, 0.37, 0.00],
+  Missouri: [66.71, 13.72, 0.30, 15.02, 0.42, 0.11, 0.00, 0.09, 3.62],
+  Montana: [66.06, 5.63, 4.12, 0.00, 15.64, 0.05, 0.00, 0.42, 8.08],
+  Nebraska: [57.93, 4.73, 0.19, 22.82, 1.23, 0.28, 0.00, 0.09, 12.73],
+  Nevada: [9.42, 70.39, 0.04, 0.00, 1.70, 0.26, 5.37, 12.44, 0.38],
+  "New Hampshire": [1.19, 20.94, 0.40, 65.66, 3.56, 7.31, 0.00, 0.03, 0.92],
+  "New Jersey": [0.00, 45.48, 0.05, 52.70, 0.01, 0.89, 0.00, 0.85, 0.02],
+  "New Mexico": [28.64, 47.57, 0.35, 0.00, 0.16, 0.04, 0.04, 3.45, 19.75],
+  "New York": [0.00, 53.45, 0.41, 31.58, 10.62, 1.31, 0.00, 0.83, 1.80],
+  "North Carolina": [13.84, 38.63, 0.09, 41.38, 1.35, 0.92, 0.00, 3.62, 0.17],
+  "North Dakota": [74.57, 8.79, 0.17, 0.00, 2.09, 0.00, 0.00, 0.00, 14.37],
+  Ohio: [28.95, 52.73, 1.25, 15.45, 0.16, 0.19, 0.00, 0.43, 0.85],
+  Oklahoma: [10.78, 65.69, 0.04, 0.00, 0.91, 0.04, 0.00, 0.05, 22.50],
+  Oregon: [0.00, 56.68, 0.00, 0.00, 29.27, 1.79, 0.20, 2.12, 9.94],
+  Pennsylvania: [7.75, 50.13, 0.04, 40.13, 0.48, 0.84, 0.00, 0.06, 0.57],
+  "Rhode Island": [0.00, 93.97, 0.26, 0.00, 0.06, 3.11, 0.00, 1.81, 0.78],
+  "South Carolina": [16.69, 19.68, 0.10, 60.51, 0.78, 1.26, 0.00, 0.98, 0.00],
+  "South Dakota": [21.40, 22.47, 0.36, 0.00, 17.48, 0.00, 0.00, 0.24, 38.05],
+  Tennessee: [24.53, 14.77, 0.20, 56.08, 3.88, 0.07, 0.00, 0.47, 0.01],
+  Texas: [21.10, 54.09, 0.07, 11.20, 0.07, 0.17, 0.00, 2.53, 10.77],
+  Utah: [59.81, 32.64, 0.11, 0.00, 0.89, 0.36, 0.57, 4.79, 0.82],
+  Vermont: [0.00, 0.38, 0.38, 0.00, 40.46, 44.27, 0.00, 5.34, 9.16],
+  Virginia: [2.01, 49.86, 0.17, 41.20, 0.62, 3.65, 0.00, 2.46, 0.03],
+  Washington: [9.13, 27.97, 0.04, 16.75, 39.81, 1.18, 0.00, 0.23, 4.90],
+  "West Virginia": [91.01, 6.54, 0.33, 0.00, 0.72, 0.01, 0.00, 0.00, 1.39],
+  Wisconsin: [39.69, 35.44, 0.32, 18.85, 1.15, 2.66, 0.00, 0.80, 1.08],
+  Wyoming: [87.57, 3.84, 0.10, 0.00, 0.79, 0.00, 0.00, 0.15, 7.55]
 };
 
 class Garage {
@@ -203,7 +203,7 @@ class ElectricBike extends Vehicle {
   static allBikes;
 
   static async getEbikes() {
-    if(!ElectricBike.allBikes){
+    if (!ElectricBike.allBikes) {
       var request = new Request("ebikes.json");
       var response = await fetch(request);
       if (!response.ok) {
@@ -215,6 +215,10 @@ class ElectricBike extends Vehicle {
       }
     }
     return ElectricBike.allBikes;
+  }
+
+  isElectric() {
+    return true;
   }
 }
 
@@ -263,10 +267,8 @@ class MotorVehicle extends Vehicle {
   }
 
   getMetrics() {
-    const isElectric = this.fuelType === "Electricity" && !this.isPlugInHybrid;
     const groups = [];
-
-    if (isElectric) {
+    if (this.isElectric()) {
       groups.push({
         metrics: [
           { value: this.cityMPG, label: "City MPGe" },
@@ -311,6 +313,10 @@ class MotorVehicle extends Vehicle {
       });
     }
     return groups;
+  }
+
+  isElectric() {
+    return this.fuelType === "Electricity" && !this.isPlugInHybrid;
   }
 }
 
@@ -793,6 +799,22 @@ class ComparisonCard {
     this.el.remove();
   }
 
+  static getBadge(v) {
+    if (v instanceof ElectricBike) {
+      return '<div class="garage-card__vehicle-badge garage-card__vehicle-badge--bike">electric_bike</div>';
+    }
+    if (v instanceof Bicycle) {
+      return '<div class="garage-card__vehicle-badge garage-card__vehicle-badge--bike">pedal_bike</div>';
+    }
+    if (v.isElectric()) {
+      return '<div class="garage-card__vehicle-badge garage-card__vehicle-badge--electric">electric_bolt</div>';
+    }
+    if (v instanceof MotorVehicle && v.isPlugInHybrid) {
+      return '<div class="garage-card__vehicle-badge garage-card__vehicle-badge--phev">ev_station</div>';
+    }
+    return "";
+  }
+
   async render() {
     const emissions = this.garage.getYearlyEmissions();
     const cost = await this.garage.getYearlyCost();
@@ -828,13 +850,17 @@ class ComparisonCard {
       </div>
       <div class="garage-card__section">
         <span class="label">Vehicles</span>
-        <div class="garage-card__vehicles">
-          ${this.garage.vehicles.map((v, i) => `
-            <div class="garage-card__vehicle">
-              <strong>${v.getFullModel()}</strong>
-              <span>${(this.garage.proportions[i] * this.garage.milesDriven).toFixed(1)} mi/day</span>
-            </div>
-          `).join("")}
+          <div class="garage-card__vehicles">
+            ${this.garage.vehicles.map((v, i) => `
+              <div class="garage-card__vehicle">
+                <div class="garage-card__vehicle-text">
+                  <strong>${v.getFullModel()}</strong>
+                  <small>${(this.garage.proportions[i] * this.garage.milesDriven).toFixed(1)} mi/day</small>
+                </div>
+                ${ComparisonCard.getBadge(v)}
+              </div>
+            `).join("")}
+          </div>
         </div>
       </div>
       <div class="garage-card__metric garage-card__section">
@@ -938,6 +964,11 @@ class EnergyMixChart {
     });
 
     this.donutContainer.innerHTML = `<svg viewBox="0 0 ${size} ${size}">${paths}</svg>`;
+    animateEl(this.donutContainer, [
+      { opacity: 0, transform: "scale(0.8) rotate(20deg)" },
+      { opacity: 1, transform: "scale(1)" }
+    ],
+      { duration: 500, easing: "ease" })
   }
 
   renderLegend(sources) {
@@ -1043,7 +1074,7 @@ class SetupFlow {
         userState = select.value;
         this.userStateSelected = true;
         chart.render(userState);
-        this.root.querySelector("#energy-mix-container").style.display = "block";
+        localStorage.setItem("userState", userState)
         this.root.querySelector("#state-scroll-hint").style.visibility = "visible";
         this.updateVisibility();
         this.updateGarage(); // Update calculations if we have them
@@ -1186,9 +1217,16 @@ class PlanFlow {
   async updateConfirmationView() {
     if (!this.garage) return;
 
+    const currentGarage = garages.find(g => g.current);
+    if (!currentGarage) return;
+
     const emissions = this.garage.getYearlyEmissions();
     const cost = await this.garage.getYearlyCost();
     const societal = this.garage.getSocietalCosts();
+
+    const currentEmissions = currentGarage.getYearlyEmissions();
+    const currentCost = await currentGarage.getYearlyCost();
+    const currentSocietal = currentGarage.getSocietalCosts();
 
     const view = this.root.querySelector("#add-confirmation-view");
     const cards = view.querySelectorAll(".metric-card");
@@ -1196,16 +1234,40 @@ class PlanFlow {
 
     // Cost Card
     cards[0].querySelector(".metric-card__metric").textContent = currencyFormat.format(cost);
-    const costDiff = cost - 2645; // Placeholder average
-    cards[0].querySelector(".metric-card__text").innerHTML = `That's <strong class="primary-color">${currencyFormat.format(Math.abs(costDiff))}</strong> ${costDiff > 0 ? 'over' : 'under'} the national average.`;
+    const costDiff = cost - currentCost;
+    if (costDiff > 0) {
+      const costDiffPercent = ComparisonCard._calcDifference(currentCost, cost);
+      cards[0].classList.value = "metric-card mdc-card worse";
+      cards[0].querySelector(".metric-card__text").innerHTML = `That's <strong class="primary-color">${currencyFormat.format(Math.abs(costDiff))} (${(costDiffPercent * 100).toFixed(1)}%)</strong> ${costDiff >= 0 ? 'more' : 'less'} than your current vehicle use.`;
+    } else if (costDiff < 0) {
+      const costDiffPercent = ComparisonCard._calcDifference(currentCost, cost);
+      cards[0].classList.value = "metric-card mdc-card better";
+      cards[0].querySelector(".metric-card__text").innerHTML = `This plan would pay for itself in <strong class="primary-color">${(await this.garage.getTimeToPayoff(currentGarage)).toFixed(1)}</strong> years.`;
+    } else {
+      cards[0].classList.value = "metric-card mdc-card";
+      cards[0].querySelector(".metric-card__text").innerHTML = "That's the same as your current vehicle use.";
+    }
 
-    // Emissions Card
     cards[1].querySelector(".metric-card__metric").textContent = `${Math.round(emissions).toLocaleString()} lb.`;
-    const trees = Math.ceil(emissions / 48); // 48 lbs per tree per year
-    cards[1].querySelector(".metric-card__text").innerHTML = `An extra <strong class="primary-color">${trees.toLocaleString()}</strong> fully grown trees need to be nearby to offset your climate impact.`;
-
+    const emDiff = emissions - currentEmissions;
+    if (emDiff != 0) {
+      const emDiffPercent = ComparisonCard._calcDifference(currentEmissions, emissions);
+      cards[1].classList.value = "metric-card mdc-card " + (emDiff <= 0 ? 'better' : 'worse');
+      cards[1].querySelector(".metric-card__text").innerHTML = `Compared to your current vehicle use, switching to this plan would be like <strong class="primary-color">${emDiff >= 0 ? 'burning downn' : 'planting'} ${Math.floor(Math.abs(emDiff / 48))} trees.</strong>`;
+    } else {
+      cards[1].classList.value = "metric-card mdc-card";
+      cards[1].querySelector(".metric-card__text").innerHTML = "That's the same as your current vehicle use.";
+    }
     // Societal Card
     cards[2].querySelector(".metric-card__metric").textContent = currencyFormat.format(societal);
+    const socDiff = societal - currentSocietal;
+    if (socDiff != 0) {
+      cards[2].classList.value = "metric-card mdc-card " + (socDiff <= 0 ? 'better' : 'worse');
+      cards[2].querySelector(".metric-card__text").innerHTML = `That's <strong class="primary-color">${currencyFormat.format(Math.abs(socDiff))}</strong> ${socDiff >= 0 ? 'more' : 'less'} than your current vehicle use.`;
+    } else {
+      cards[2].classList.value = "metric-card mdc-card";
+      cards[2].querySelector(".metric-card__text").innerHTML = "That's the same as your current vehicle use.";
+    }
   }
 
   savePlan() {

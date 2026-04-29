@@ -28,17 +28,21 @@
             <div class="view" id="state-view">
                 <div class="title-type">
                     <h1>Where do you <strong class="primary-color">live?</strong></h1>
-                    <p>For electric vehicles, we'll use your state's energy mix to calculate your upstream emissions.</p>
-                    <p class="primary-color" style="display:flex; gap:10px; align-items: center;"><i class="material-icons">lightbulb_2</i>The electric grid is always evolving, so unlike gas cars, electric vehicles can become even more sustainable over time!</p>
+                    <p>For electric vehicles, we'll use your state's energy mix to calculate your upstream emissions.
+                        This represents the electricity produced in your state and may not reflect power shared between
+                        states.</p>
+                    <p class="primary-color" style="display:flex; gap:10px; align-items: center;"><i
+                            class="material-icons">lightbulb_2</i>The electric grid is always evolving, so unlike gas
+                        cars, electric vehicles can become even more sustainable over time!</p>
                 </div>
-                <div style="display: flex; flex-direction: row; gap: 40px; align-items: center; margin-top: 20px;">
+                <div style="display: flex; flex-direction: row; gap: 40px; margin-top: 20px;">
                     <div id="state-select-container" style="width: 300px;">
                         <!-- State MDC Select will be injected here -->
                     </div>
-                    <div id="energy-mix-container" style="flex: 1; display: none;">
-                        <div class="energy-mix-chart-wrapper" style="display: flex; gap: 20px; align-items: center;">
-                            <div id="energy-mix-donut" style="width: 200px; height: 200px;"></div>
-                            <div id="energy-mix-legend" style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;"></div>
+                    <div id="energy-mix-container" style="flex: 1;">
+                        <div class="energy-mix-chart-wrapper">
+                            <div id="energy-mix-donut"></div>
+                            <div id="energy-mix-legend"></div>
                         </div>
                     </div>
                 </div>
@@ -125,11 +129,21 @@
         </div>
         <div class="tab infscroll-tab" id="plan-tab" hidden>
             <div class="view">
+                <div>
+                    <button class="mdc-button" onclick="switchTabs('plan-tab', 'comparison-tab')">
+                        <span class="mdc-button__ripple"></span>
+                        <i class="material-icons mdc-button__icon" aria-hidden="true">arrow_back</i>
+                        <span class="mdc-button__label">Back</span>
+                    </button>
+                </div>
                 <div class="title-type">
                     <h1>Change your Garage</h1>
                     <p>Test out changes to your garage to see their impact.</p>
                 </div>
                 <div class="plan-vehicle-grid" id="plan-vehicle-selector">
+                </div>
+                <div class="scroll-hint"><span class="material-icons">arrow_downward</span> When you're done, scroll
+                    down.
                 </div>
             </div>
             <div class="view">
@@ -139,6 +153,8 @@
                 </div>
                 <div id="plan-distance-container" style="margin-top: 2rem;">
                 </div>
+                <div class="scroll-hint"><span class="material-icons">arrow_downward</span> When you're done, scroll
+                    down.</div>
             </div>
             <div class="view" id="add-confirmation-view">
                 <div class="title-type">
@@ -149,7 +165,8 @@
                             <div class="metric-card__title">Estimated Yearly Fuel Costs
                             </div>
                             <div class="metric-card__metric">$####</div>
-                            <div class="metric-card__text">That's <strong class="primary-color">$###</strong> over the
+                            <div class="metric-card__text">That's <strong class="primary-color">$###</strong> over
+                                the
                                 national average.</div>
                         </div>
                         <div class="mdc-card metric-card">
@@ -169,9 +186,10 @@
                         </div>
                     </div>
                 </div>
+                <h2 style="margin-bottom: 0;">Would you like to save this plan?</h2>
+                <p>You can save this plan to compare it side-by-side with other plans.</p>
                 <div class="mdc-touch-target-wrapper">
-                    <div
-                        style="display: flex; justify-content: flex-end; margin-top: 2rem; gap: 1rem; padding-bottom: 4rem;">
+                    <div>
                         <button class="mdc-button mdc-button--outlined"
                             onclick="switchTabs('plan-tab', 'comparison-tab')">
                             <span class="mdc-button__ripple"></span>
